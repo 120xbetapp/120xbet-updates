@@ -237,6 +237,39 @@
     .win-dim .card-cell:not(.card-win):not(.is-scatter) { filter: brightness(0.28) saturate(0.55); transition: filter 0.2s; }
     .card-cell.is-scatter { overflow: visible; background: transparent; box-shadow: none; z-index: 5; }
     .card-cell.is-scatter img { object-fit: contain; transform: scale(1.2); filter: drop-shadow(0 2px 5px rgba(0,0,0,0.6)); }
+    .starburst { position: absolute; width: 84px; height: 84px; margin: -42px 0 0 -42px; z-index: 33; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fffbd0 0 10%, rgba(255,214,80,0.85) 11% 28%, transparent 62%), repeating-conic-gradient(rgba(255,235,130,0.95) 0 7deg, transparent 7deg 22deg); -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 70%); mask-image: radial-gradient(circle, #000 30%, transparent 70%); animation: starB 0.5s ease-out forwards; }
+    @keyframes starB { 0% { transform: scale(0.3) rotate(0); opacity: 1; } 100% { transform: scale(1.5) rotate(70deg); opacity: 0; } }
+    .scatter-beam { position: absolute; z-index: 26; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,225,120,0.85), transparent); filter: blur(2px); animation: beam 0.75s ease-out forwards; }
+    @keyframes beam { 0% { opacity: 0; transform: scaleY(0.2); transform-origin: 50% 0; } 30% { opacity: 1; transform: scaleY(1); } 100% { opacity: 0; } }
+    .card-cell.scatter-pop img { animation: scatterPop 0.6s ease-out; }
+    @keyframes scatterPop { 0% { transform: scale(0.4); filter: brightness(2); } 60% { transform: scale(1.4); } 100% { transform: scale(1.2); } }
+    .win-ov { position: absolute; inset: 0; z-index: 55; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 55%, rgba(255,140,0,0.55), rgba(60,10,0,0.88) 70%); animation: ovIn 0.3s ease-out; }
+    @keyframes ovIn { from { opacity: 0; } to { opacity: 1; } }
+    .win-ov.out { animation: ovOut 0.45s ease-in forwards; }
+    @keyframes ovOut { to { opacity: 0; } }
+    .win-ov .rays { position: absolute; left: 50%; top: 50%; width: 230%; aspect-ratio: 1; margin: -115% 0 0 -115%; background: repeating-conic-gradient(rgba(255,214,90,0.35) 0 8deg, transparent 8deg 22deg); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 62%); mask-image: radial-gradient(circle, #000 0, transparent 62%); animation: spinRays 12s linear infinite; }
+    @keyframes spinRays { to { transform: rotate(360deg); } }
+    .win-ov .flame { position: absolute; left: -10%; right: -10%; bottom: -8%; height: 55%; background: radial-gradient(ellipse at 50% 100%, #ffd34d 0, #ff7a00 35%, rgba(200,40,0,0.6) 60%, transparent 75%); filter: blur(6px); animation: flick 0.18s steps(2) infinite alternate; }
+    @keyframes flick { to { transform: scaleY(1.08) translateY(-2%); opacity: 0.9; } }
+    .win-ov .ttl { position: relative; text-align: center; font: 900 clamp(54px, 19vw, 92px)/0.92 Impact, 'Arial Black', sans-serif; background: linear-gradient(#fff3a0, #ffb300 40%, #e8260a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: 3px #fff3c4; filter: drop-shadow(0 4px 0 #8a1a00) drop-shadow(0 0 22px #ff9a00); animation: ttlPop 0.6s cubic-bezier(0.2, 1.4, 0.3, 1) both; }
+    @keyframes ttlPop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .win-ov .amt { position: relative; margin-top: 10px; min-width: 70%; text-align: center; padding: 4px 18px; font: 900 clamp(30px, 10vw, 48px) Impact, sans-serif; color: #fff; text-shadow: 0 2px 0 #7a2a00, 0 0 12px #ff9a00; background: linear-gradient(90deg, transparent, rgba(255,110,0,0.95) 12%, rgba(255,110,0,0.95) 88%, transparent); }
+    .win-ov .coin3d { position: absolute; top: -60px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3a0, #f6b400 55%, #a86400); border: 2px solid #fff0a0; color: #8a4a00; font-family: Arial, sans-serif; font-weight: 900; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: coinFall var(--d, 2s) linear var(--dl, 0s) infinite; }
+    .jili-spin-btn.pressed { animation: pressPop 0.3s ease-out; }
+    @keyframes pressPop { 0% { transform: scale(0.88); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+    .bet-pop { animation: betPop 0.28s ease-out; }
+    @keyframes betPop { 0% { transform: scale(1.5); color: #fde047; } 100% { transform: scale(1); } }
+    .card-cell.golden-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.6) 50%, transparent 65%); transform: translateX(-130%); animation: goldSweep 2.4s ease-in-out infinite; }
+    @keyframes goldSweep { 60%, 100% { transform: translateX(130%); } }
+    .card-cell.is-scatter img { animation: scatterBob 0.9s ease-in-out infinite; }
+    @keyframes scatterBob { 0%, 100% { transform: scale(1.2); } 50% { transform: scale(1.3) translateY(-3%); filter: drop-shadow(0 0 10px #ffd34d); } }
+    .shake { animation: shake 0.5s; }
+    @keyframes shake { 10%, 50%, 90% { transform: translate(-3px, 2px); } 30%, 70% { transform: translate(3px, -2px); } }
+    .coin-fall { position: absolute; top: -30px; z-index: 60; font-size: 26px; pointer-events: none; animation: coinFall var(--d, 1.8s) ease-in var(--dl, 0s) forwards; }
+    @keyframes coinFall { to { transform: translateY(110vh) rotate(540deg); } }
+    .jili-spin-btn:disabled { filter: brightness(0.6) saturate(0.7); }
+    .bal-pop { animation: balPop 0.45s ease-out; }
+    @keyframes balPop { 0% { transform: scale(1.35); color: #fde047; text-shadow: 0 0 10px #ffb300; } 100% { transform: scale(1); } }
 .card-cell.showback { background: repeating-linear-gradient(45deg,#b3121f 0 6px,#8d0d18 6px 12px) !important; border: 3px solid #f4e9d0 !important; }
     .card-cell.showback > * { visibility: hidden; }
     .combo-ribbon {
@@ -549,7 +582,7 @@
             LV 1
           </span>
           <span class="text-amber-300 font-bold">Balance</span>
-          <span id="balanceDisplay" class="text-white font-black tracking-wide cursor-pointer" title="Click to add +100.000 free demo balance">
+          <span id="balanceDisplay" class="text-white font-black tracking-wide cursor-pointer" title="Wallet balance">
             16.905
           </span>
         </div>
@@ -716,6 +749,42 @@
     }
 
     const sfx = new JiliAudio();
+    Object.assign(JiliAudio.prototype, {
+      _t(f, type, dur, vol, delay = 0, to) {
+        if (this.muted) return; this.unlock();
+        const c = this.ctx, t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+        g.gain.setValueAtTime(0.001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+      },
+      _n(dur, vol, f, q, delay = 0, to, kind = 'bandpass') {
+        if (this.muted) return; this.unlock();
+        const c = this.ctx, t = c.currentTime + delay, len = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+        src.buffer = buf; fl.type = kind; fl.Q.value = q; fl.frequency.setValueAtTime(f, t); if (to) fl.frequency.exponentialRampToValueAtTime(to, t + dur);
+        g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        src.connect(fl); fl.connect(g); g.connect(c.destination); src.start(t);
+      },
+      bell(f, vol, delay = 0, dur = 0.5) { this._t(f, 'sine', dur, vol, delay); this._t(f * 2.01, 'sine', dur * 0.6, vol * 0.4, delay); this._t(f * 3.5, 'sine', dur * 0.3, vol * 0.15, delay); },
+      tap() { this._t(190, 'sine', 0.08, 0.22, 0, 90); this._n(0.03, 0.18, 3000, 1, 0, null, 'highpass'); },
+      ui() { this._n(0.025, 0.1, 2500, 1, 0, null, 'highpass'); this._t(900, 'triangle', 0.04, 0.05); },
+      betChange(i = 0) { const f = 520 + i * 55; this._t(f, 'triangle', 0.07, 0.12); this._t(f * 1.5, 'triangle', 0.09, 0.1, 0.05); this._n(0.03, 0.12, 4000, 1, 0, null, 'highpass'); },
+      exitSwoosh() { this._n(0.32, 0.16, 2400, 0.8, 0, 300); },
+      cardDeal() { this._n(0.07, 0.07, 1800, 1.2, 0, 700); },
+      reelLand(col) { this._t(130 + col * 18, 'sine', 0.09, 0.2, 0, 60); this._n(0.03, 0.1, 1200, 1, 0); },
+      cascadeDrop() { [0, 0.06, 0.12].forEach((d, i) => this._t(150 + i * 25, 'sine', 0.08, 0.15, d, 70)); },
+      winCombo(step = 0) { const b = 523.25 * Math.pow(1.122, step); [1, 1.26, 1.5, 2].forEach((m, i) => this.bell(b * m, 0.13, i * 0.06, 0.45)); },
+      highlight() { [1760, 2093, 2637].forEach((f, i) => this._t(f, 'sine', 0.1, 0.07, i * 0.04)); },
+      shatter() { this._n(0.22, 0.22, 5000, 0.7, 0, 900, 'highpass'); [2200, 1700, 1300].forEach((f, i) => this._t(f, 'triangle', 0.12, 0.06, i * 0.03, f / 2)); },
+      flip() { this._n(0.14, 0.12, 700, 1, 0, 2600); this._t(600, 'sine', 0.14, 0.1, 0, 1100); },
+      goldenFlip() { [987.77, 1318.51, 1567.98].forEach((f, i) => this.bell(f, 0.12, i * 0.07, 0.4)); },
+      wildForm() { this._t(320, 'sine', 0.35, 0.16, 0, 1700); [1318.5, 1760, 2349].forEach((f, i) => this.bell(f, 0.09, 0.15 + i * 0.06, 0.5)); },
+      scatter() { this.bell(392, 0.2, 0, 1.0); [659, 784, 988, 1319].forEach((f, i) => this.bell(f, 0.13, 0.15 + i * 0.09, 0.6)); },
+      coins(n = 14) { for (let i = 0; i < n; i++) { const f = 2400 + Math.random() * 1600; this._t(f, 'triangle', 0.08, 0.05, i * 0.07 + Math.random() * 0.04, f * 0.8); } },
+      bigWin() { this._t(70, 'sine', 0.6, 0.3, 0, 35); this._n(0.5, 0.2, 200, 0.7, 0, 3000, 'lowpass'); },
+      fanfare() { [[523.25, 0], [659.25, 0.1], [783.99, 0.2], [1046.5, 0.3], [1318.5, 0.5]].forEach(([f, d]) => { this._t(f, 'sawtooth', 0.4, 0.07, d); this._t(f * 0.5, 'triangle', 0.45, 0.1, d); this.bell(f * 2, 0.06, d, 0.7); }); }
+    });
 
     /**
      * =========================================================================
@@ -1123,6 +1192,7 @@
     const cellAt = (i) => document.getElementById(`cell-${i >> 2}-${i & 3}`);
     const gridFrom = (f) => { const g = new Set(f.gold); return Array.from({ length: COLS }, (_, c) => Array.from({ length: ROWS }, (_, r) => ({ type: CODE[f.board[c * 4 + r]], isGolden: g.has(c * 4 + r), uid: Math.random() }))); };
     function exitCards() {
+      sfx.exitSwoosh();
       reelGridEl.classList.remove('win-dim');
       const fx0 = state.isTurbo ? 0.5 : 1;
       reelGridEl.querySelectorAll('.card-cell').forEach(el => {
@@ -1172,7 +1242,8 @@
       syncUI();
       state.grid = gridFrom(fr[0]);
       renderGrid(true);
-      for (let c = 0; c < COLS; c++) setTimeout(() => sfx.reelLand(c), (c * 90 + 440) * (state.isTurbo ? 0.5 : 1));
+      for (let c = 0; c < COLS; c++) { const fxd = state.isTurbo ? 0.5 : 1; for (let r2 = 0; r2 < ROWS; r2++) setTimeout(() => sfx.cardDeal(), (c * 90 + (3 - r2) * 70) * fxd); setTimeout(() => sfx.reelLand(c), (c * 90 + 440) * fxd); }
+      fr[0].board.forEach((t, i) => { if (t === 'X') setTimeout(() => scatterLand(i), ((i >> 2) * 90 + (3 - (i & 3)) * 70 + 440) * (state.isTurbo ? 0.5 : 1)); });
       await wait(1120);
 
       for (let n = 0; n < fr.length; n++) {
@@ -1180,25 +1251,27 @@
         if (!f.removed.length && !f.flipped.length) break;
         state.comboStep = Math.min(n, 3);
         state.winAmount = Number((state.winAmount + f.win).toFixed(3));
-        state.balance = Number((state.balance + f.win).toFixed(2));
-        syncUI(); sfx.winCombo(state.comboStep); spawnComboPopup(f.win, f.mult);
+        syncUI(); sfx.winCombo(state.comboStep); sfx.highlight(); spawnComboPopup(f.win, f.mult);
         reelGridEl.classList.add('win-dim');
         [...f.removed, ...f.flipped.map(x => x.i)].forEach(i => cellAt(i)?.classList.add('card-win'));
         await wait(950);
         reelGridEl.classList.remove('win-dim');
 
         // normal winners burst away, golden winners flip (red back) and turn Wild / Red Wild in place
-        f.removed.forEach(i => { const el = cellAt(i); if (!el) return; el.classList.remove('card-win'); el.classList.add('card-vanish'); burstAt(el); });
+        if (f.removed.length) sfx.shatter();
+        f.removed.forEach(i => { const el = cellAt(i); if (!el) return; el.classList.remove('card-win'); el.classList.add('card-vanish'); burstAt(el); starAt(el); });
         if (f.flipped.length) {
           sfx.goldenFlip();
           const els = f.flipped.map(x => cellAt(x.i)).filter(Boolean);
           els.forEach(el => el.classList.remove('card-win'));
           await rotY(els, 0, 90, 170);
           els.forEach(el => { el.classList.remove('golden-card'); el.classList.add('showback'); });
+          sfx.flip();
           await rotY(els, -90, 0, 170);
           await wait(140);
           await rotY(els, 0, 90, 170);
           f.flipped.forEach(x => { const el = cellAt(x.i); if (!el) return; el.classList.remove('showback'); el.classList.add('special-card'); el.innerHTML = renderCardInner(CODE[x.t], false); });
+          sfx.wildForm();
           await rotY(els, -90, 0, 170);
         } else await wait(340);
 
@@ -1214,7 +1287,7 @@
         }
         if (cl.size) statusMini.textContent = 'Red Wild Clone!';
         state.comboStep = Math.min(n + 1, 3);
-        renderGrid(false); syncUI(); sfx.reelLand(2);
+        renderGrid(false); syncUI(); sfx.cascadeDrop();
         await wait(820);
       }
 
@@ -1226,8 +1299,7 @@
         state.freeSpinsLeft = s.freeLeft; sfx.fanfare(); syncUI();
         await openCelebration('SCATTER BONUS', 'FREE GAMES!', `${sc.length} Scatters landed! Multipliers doubled (×2, ×4, ×6, ×10)!`, `+${r.awarded} FREE SPINS`);
       } else if (!isFree && state.winAmount >= bet * 10) {
-        sfx.fanfare();
-        await openCelebration('SUPER ACE', 'MEGA WIN!', 'Awesome 1024 Ways Cascade Win!', `+${state.winAmount.toFixed(3)}`);
+        await winOverlay(state.winAmount, bet);
       }
       applyServer(s);
       state.isSpinning = false; state.comboStep = 0; syncUI();
@@ -1270,7 +1342,7 @@
     betBtn.addEventListener('click', () => {
       if (state.isSpinning || state.freeSpinsLeft > 0) return;
       state.betIndex = (state.betIndex + 1) % BET_OPTIONS.length;
-      sfx.beep(440, 'sine', 0.08, 0.12);
+      sfx.betChange(state.betIndex);
       syncUI();
     });
 
@@ -1437,7 +1509,7 @@
     function changeBet(d) {
       if (state.isSpinning || state.freeSpinsLeft > 0) return;
       state.betIndex = Math.max(0, Math.min(BET_OPTIONS.length - 1, state.betIndex + d));
-      sfx.beep(440, 'sine', 0.08, 0.12);
+      sfx.betChange(state.betIndex);
       syncUI();
     }
     document.getElementById('betMinus').onclick = () => changeBet(-1);
@@ -1469,6 +1541,112 @@
     });
 
     // Boot with exact screenshot layout
+    // ===== extra effects =====
+    function coinShower(n = 28) {
+      sfx.coins(Math.min(n, 18));
+      for (let i = 0; i < n; i++) {
+        const c = document.createElement('span');
+        c.className = 'coin-fall'; c.textContent = '🪙';
+        c.style.left = Math.random() * 95 + '%';
+        c.style.setProperty('--d', (1.4 + Math.random() * 1.2) + 's');
+        c.style.setProperty('--dl', Math.random() * 0.8 + 's');
+        celebrationModal.appendChild(c);
+        setTimeout(() => c.remove(), 3500);
+      }
+    }
+    function shake() { const el = celebrationModal.parentElement; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); setTimeout(() => el.classList.remove('shake'), 520); }
+    const _oc2 = openCelebration;
+    openCelebration = function (...a) {
+      if (a[0] === 'SUPER ACE') { sfx.bigWin(); coinShower(36); shake(); }
+      else if (a[0] === 'SCATTER BONUS') { sfx.scatter(); coinShower(20); shake(); }
+      return _oc2(...a);
+    };
+    const _betChange = sfx.betChange.bind(sfx);
+    sfx.betChange = function (i) { _betChange(i); betDisplay.classList.remove('bet-pop'); void betDisplay.offsetWidth; betDisplay.classList.add('bet-pop'); };
+    spinBtn.addEventListener('click', () => { sfx.tap(); spinBtn.classList.remove('pressed'); void spinBtn.offsetWidth; spinBtn.classList.add('pressed'); });
+    document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b !== spinBtn && b !== betBtn && b !== buyBonusBtn) sfx.ui(); });
+    let lastBal = null;
+    const _syncUI2 = syncUI;
+    syncUI = function () {
+      _syncUI2();
+      if (lastBal !== null && state.balance > lastBal + 0.0001) { balanceDisplay.classList.remove('bal-pop'); void balanceDisplay.offsetWidth; balanceDisplay.classList.add('bal-pop'); }
+      lastBal = state.balance;
+    };
+
+// ===== effects seen in the real game video =====
+    function starAt(el) {
+      const o = gridOverlay.getBoundingClientRect(), r = el.getBoundingClientRect(), st = document.createElement('i');
+      st.className = 'starburst';
+      st.style.cssText = `left:${r.left - o.left + r.width / 2}px;top:${r.top - o.top + r.height / 2}px`;
+      gridOverlay.appendChild(st); setTimeout(() => st.remove(), 600);
+    }
+    function scatterLand(i) {
+      const el = cellAt(i); if (!el) return;
+      const o = gridOverlay.getBoundingClientRect(), r = el.getBoundingClientRect(), b = document.createElement('i');
+      b.className = 'scatter-beam';
+      b.style.cssText = `left:${r.left - o.left}px;width:${r.width}px;top:0;height:${o.height}px`;
+      gridOverlay.appendChild(b); setTimeout(() => b.remove(), 800);
+      el.classList.remove('scatter-pop'); void el.offsetWidth; el.classList.add('scatter-pop');
+      setTimeout(() => el.classList.remove('scatter-pop'), 700);
+      sfx.scatterLand();
+    }
+    async function winOverlay(total, bet) {
+      const x = total / bet, tier = x >= 30 ? 'SUPER' : x >= 20 ? 'MEGA' : 'BIG';
+      const ov = document.createElement('div');
+      ov.className = 'win-ov';
+      ov.innerHTML = `<div class="rays"></div><div class="flame"></div><div class="ttl">${tier}<br>WIN</div><div class="amt">0.000</div>`;
+      for (let i = 0; i < 46; i++) {
+        const c = document.createElement('i'), z = 20 + Math.random() * 26;
+        c.className = 'coin3d'; c.textContent = '$';
+        c.style.cssText = `left:${Math.random() * 96}%;width:${z}px;height:${z}px;font-size:${z * 0.6}px;--d:${1.6 + Math.random() * 1.6}s;--dl:${-Math.random() * 3}s`;
+        ov.appendChild(c);
+      }
+      celebrationModal.parentElement.appendChild(ov);
+      sfx.bigWin(); shake();
+      const dur = Math.min(5500, 2400 + x * 50) * (state.isTurbo ? 0.6 : 1);
+      sfx.coins(Math.round(dur / 90));
+      let skip = false; ov.addEventListener('click', () => { skip = true; });
+      const amt = ov.querySelector('.amt'), t0 = performance.now();
+      await new Promise(res => { const st = (t) => { const k = skip ? 1 : Math.max(0, Math.min(1, (t - t0) / dur)); amt.textContent = (total * k).toFixed(3); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
+      sfx.bell(1568, 0.16, 0, 0.9);
+      await wait(800); ov.classList.add('out'); await wait(450); ov.remove();
+    }
+    Object.assign(JiliAudio.prototype, {
+      highlight() { [[4800, 1600, 0], [3600, 1300, 0.07], [2800, 1000, 0.14]].forEach(([a, b, d]) => this._t(a, 'sine', 0.3, 0.06, d, b)); },
+      shatter() { [800, 1200, 1800].forEach((f, i) => this._t(f, 'triangle', 0.25, 0.05, i * 0.04, f * 3)); this._n(0.7, 0.07, 5800, 1.5, 0.12); },
+      scatterLand() { this._t(140, 'sine', 0.2, 0.22, 0, 60); [880, 1318.5, 1760].forEach((f, i) => this.bell(f, 0.1, 0.03 + i * 0.05, 0.5)); },
+      bigWin() { this._t(65, 'sine', 0.7, 0.34, 0, 32); this._n(0.6, 0.25, 1800, 0.6, 0, 120, 'lowpass'); },
+      coins(n = 14) { for (let i = 0; i < n; i++) { const f = 5000 + Math.random() * 1700; this._t(f, 'sine', 0.12, 0.03, i * 0.09 + Math.random() * 0.05); if (i % 3 === 0) this.bell(1200 + Math.random() * 600, 0.04, i * 0.09, 0.25); } }
+    });
+
+    // ===== background music: your own supar-ace-begrund.mp3 if it sits next to this file, else a small original loop =====
+    const bgm = new Audio('supar-ace-begrund.mp3');
+    bgm.loop = true; bgm.volume = 0.35;
+    let bgmMode = null, bgmTimer = 0, bgmStep = 0, bgmNext = 0;
+    function synthBgm() {
+      if (bgmTimer) return;
+      sfx.unlock(); bgmNext = sfx.ctx.currentTime + 0.1; bgmStep = 0;
+      const spb = 60 / 128 / 2;
+      const bass = [207.65, 174.61, 138.59, 155.56];
+      const arp = [415.3, 523.25, 622.25, 523.25, 349.23, 415.3, 523.25, 415.3, 277.18, 349.23, 415.3, 349.23, 311.13, 392, 466.16, 392];
+      bgmTimer = setInterval(() => {
+        while (bgmNext < sfx.ctx.currentTime + 0.4) {
+          const d = bgmNext - sfx.ctx.currentTime, k = bgmStep % 16;
+          if (!sfx.muted) { sfx._t(arp[k], 'triangle', spb * 1.6, 0.025, d); if (k % 4 === 0) sfx._t(bass[k >> 2], 'sine', spb * 3.5, 0.06, d); }
+          bgmNext += spb; bgmStep++;
+        }
+      }, 120);
+    }
+    function startBgm() {
+      if (bgmMode) return;
+      bgmMode = 'pending';
+      bgm.play().then(() => { bgmMode = 'file'; }).catch(() => { bgmMode = 'synth'; synthBgm(); });
+    }
+    document.addEventListener('pointerdown', startBgm, { once: true });
+    document.addEventListener('keydown', startBgm, { once: true });
+    setInterval(() => { bgm.muted = sfx.muted; }, 300);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else if (bgmMode === 'file') bgm.play().catch(() => {}); });
+
     window.onload = () => {
       loadGame();
       state.balance = 0;
